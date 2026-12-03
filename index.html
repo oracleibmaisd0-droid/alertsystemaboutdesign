@@ -34,7 +34,38 @@ svg{
       
   }  
   
-  
+  .ad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ad-title {
+    font-size: 12px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+    /* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
 </style>  </head>  <body>  <div id="viewer">  
   <svg viewBox="0 0 100 100">  
     <path id="main" fill="#000"  
@@ -532,6 +563,31 @@ iconBar.addEventListener('pointercancel', resetLens);
 </script>
 
 <script type="module" src="https://cdn.jsdelivr.net/npm/glassy-liquid@0.1/dist/glassy-liquid.min.js"></script>
+
+       <!-- Ad -->
+<details open class="ad-container">
+
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : 'a6886565db0a8055a9f6669ffaae6a59',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/a6886565db0a8055a9f6669ffaae6a59"></script>
+    </div>
+
+</details>
+<!-- /Ad -->
 
 </body>  
 </html>
